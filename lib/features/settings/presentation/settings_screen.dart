@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -938,14 +939,13 @@ class SettingsScreen extends ConsumerWidget {
   Future<void> _import(BuildContext context, WidgetRef ref) async {
     bool progressDialogOpen = false;
     try {
-      final FilePickerResult? picked = await FilePicker.platform.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: <String>['json', 'html', 'htm'],
-      );
+      final FilePickerResult? picked = await FilePicker.platform.pickFiles();
       if (picked == null || picked.files.isEmpty) return;
 
-      final String? path = picked.files.single.path;
-      if (path == null) return;
+      final PlatformFile selectedFile = picked.files.single;
+      final String? path = selectedFile.path;
+      final List<int>? bytes = selectedFile.bytes;
+      if (path == null && bytes == null) return;
 
       if (context.mounted) {
         progressDialogOpen = true;
@@ -979,10 +979,12 @@ class SettingsScreen extends ConsumerWidget {
         );
       }
 
-      final String content = await File(path).readAsString();
+      final String content =
+          path != null ? await File(path).readAsString() : utf8.decode(bytes!);
+      final String lowerName = (path ?? selectedFile.name).toLowerCase();
       final String trimmed = content.trim().toLowerCase();
-      final bool isHtml = path.toLowerCase().endsWith('.html') ||
-          path.toLowerCase().endsWith('.htm') ||
+      final bool isHtml = lowerName.endsWith('.html') ||
+          lowerName.endsWith('.htm') ||
           trimmed.startsWith('<!doctype') ||
           trimmed.startsWith('<dl') ||
           trimmed.startsWith('<html') ||

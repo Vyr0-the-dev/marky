@@ -94,7 +94,8 @@ jobs:
           Download the `.apk` below and open it on your Android device (allow installs from unknown sources).
 
           ### Highlights
-          - New Terracotta dog-ear app icon and high-res Android 12+ splash art
+          - New Vermilion Eclipse app icon, Android adaptive icon, and high-res Android 12+ splash art
+          - Fixed Android/Samsung One UI backup file picker (`FileType.any` + `ACTION_GET_CONTENT`/`ACTION_OPEN_DOCUMENT` manifest queries)
           - ~3× faster cold start (deferred ShareOverlay engine warm-up & cached themes)
           - Refined typography (Plus Jakarta Sans + Inter tabular numerals) and WCAG AAA dark/OLED contrast
           - Upgraded Reader Mode with offline article cache, font/spacing controls, and Highlight-to-Note
